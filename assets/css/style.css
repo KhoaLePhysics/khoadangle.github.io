@@ -139,3 +139,41 @@ address { font-style: normal; line-height: 1.8; }
 .page-title { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0.2em 0 0.8em; }
 .year { color: var(--muted); border-bottom: 2px solid var(--accent-soft); padding-bottom: 6px; }
 .back { margin-top: 32px; }
+
+/* ============ Recent news strip (auto-scrolling) ============ */
+.news-strip { padding-bottom: 56px; }
+.strip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.strip-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.4em; }
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+.marquee-track {
+  display: flex; gap: 20px; width: max-content; padding: 4px 0 8px;
+  animation: marquee var(--marquee-duration, 60s) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(calc(-50% - 10px)); } }
+
+.news-card {
+  flex: 0 0 300px; display: flex; flex-direction: column; gap: 8px;
+  background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px; color: var(--ink); text-decoration: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.news-card:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(31, 78, 140, 0.12); }
+.news-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.news-date { color: var(--muted); font-size: 0.85rem; font-weight: 500; }
+.news-kind {
+  font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+  padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
+}
+.news-title { font-size: 1rem; line-height: 1.35; }
+.news-text { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; padding: 4px 24px 12px; }
+}
