@@ -17,8 +17,8 @@ nav.querySelectorAll('a').forEach((link) =>
 // Footer year
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Recent news ticker: scrolls right-to-left on its own, pauses on hover or touch,
-// and can also be scrolled by hand (trackpad, swipe or drag).
+// Recent news ticker: scrolls upward on its own, pauses on hover or touch,
+// and can also be scrolled by hand (wheel, swipe or drag).
 const marquee = document.querySelector('.marquee');
 const track = document.querySelector('.marquee-track');
 if (marquee && track) {
@@ -29,7 +29,7 @@ if (marquee && track) {
     track.appendChild(copy);
   });
 
-  const SPEED = 40; // pixels per second
+  const SPEED = 30; // pixels per second
   let paused = false;
   let resumeTimer;
   let pos = 0;
@@ -38,7 +38,7 @@ if (marquee && track) {
   const pause = () => { paused = true; clearTimeout(resumeTimer); };
   const resume = (delay = 0) => {
     clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(() => { pos = marquee.scrollLeft; paused = false; }, delay);
+    resumeTimer = setTimeout(() => { pos = marquee.scrollTop; paused = false; }, delay);
   };
 
   marquee.addEventListener('mouseenter', pause);
@@ -50,15 +50,15 @@ if (marquee && track) {
 
   // Drag to scroll with the mouse
   let dragX = null;
-  marquee.addEventListener('mousedown', (e) => { dragX = e.clientX; marquee.style.cursor = 'grabbing'; e.preventDefault(); });
+  marquee.addEventListener('mousedown', (e) => { dragX = e.clientY; marquee.style.cursor = 'grabbing'; e.preventDefault(); });
   window.addEventListener('mouseup', () => { dragX = null; marquee.style.cursor = ''; });
   window.addEventListener('mousemove', (e) => {
     if (dragX === null) return;
-    marquee.scrollLeft -= e.clientX - dragX;
-    dragX = e.clientX;
+    marquee.scrollTop -= e.clientY - dragX;
+    dragX = e.clientY;
   });
 
-  const loopWidth = () => track.scrollWidth / 2;
+  const loopWidth = () => track.scrollHeight / 2;
 
   const step = (now) => {
     const dt = Math.min(now - last, 100) / 1000;
@@ -67,11 +67,11 @@ if (marquee && track) {
     if (!paused) {
       pos += SPEED * dt;
       if (pos >= half) pos -= half;
-      marquee.scrollLeft = pos;
+      marquee.scrollTop = pos;
     } else if (half > 0) {
       // Keep manual scrolling seamless too
-      if (marquee.scrollLeft >= half) marquee.scrollLeft -= half;
-      if (marquee.scrollLeft <= 0) marquee.scrollLeft += half;
+      if (marquee.scrollTop >= half) marquee.scrollTop -= half;
+      if (marquee.scrollTop <= 0) marquee.scrollTop += half;
     }
     requestAnimationFrame(step);
   };

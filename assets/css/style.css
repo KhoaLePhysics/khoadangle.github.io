@@ -168,17 +168,24 @@ address { font-style: normal; line-height: 1.8; }
 
 
 
-/* ============ Research header with recent news ticker in the right corner ============ */
-.research-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 32px; align-items: center; margin-bottom: 32px; }
-.research-head h2 { margin-bottom: 0; }
-@media (max-width: 860px) { .research-head { grid-template-columns: minmax(0, 1fr); } .corner-news { max-width: none; } }
-@media (min-width: 861px) { .hero-inner { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
-.corner-news {
-  width: 100%; max-width: 420px; justify-self: end; background: rgba(255, 255, 255, 0.75);
-  border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 0 10px;
+/* ============ Research section with vertical news ticker on the right ============ */
+.research-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 32px; }
+.side-news {
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--bg-alt); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 0 0;
 }
-.corner-news-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 16px 8px; font-size: 0.82rem; }
-.corner-news .news-card { background: var(--bg); }
+.side-news-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 16px 10px; font-size: 0.82rem; border-bottom: 1px solid var(--line); }
+.side-news .marquee {
+  flex: 1 1 0; min-height: 0; overflow-x: hidden; overflow-y: auto; padding: 0 14px;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 6%, #000 94%, transparent);
+}
+.side-news .marquee-track { flex-direction: column; width: auto; padding: 0; }
+.side-news .news-card { flex: 0 0 auto; }
+@media (max-width: 860px) {
+  .research-layout { grid-template-columns: minmax(0, 1fr); }
+  .side-news .marquee { flex: none; height: 380px; }
+}
 
 /* ============ Highlight badge under link buttons ============ */
 .highlight {
