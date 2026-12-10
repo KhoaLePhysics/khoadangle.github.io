@@ -188,10 +188,10 @@ address { font-style: normal; line-height: 1.8; }
 }
 
 /* ============ Honors strip under the hero ============ */
-.honors-strip { background: #dfe9f6; border-top: 1px solid #c9d8ec; border-bottom: 1px solid #c9d8ec; }
+.honors-strip { background: #eef4fc; border-top: 1px solid #dbe6f4; border-bottom: 1px solid #dbe6f4; }
 .honors-inner { display: flex; flex-wrap: wrap; gap: 20px 64px; padding-top: 22px; padding-bottom: 22px; }
 .honor { display: flex; flex-direction: column; max-width: 260px; line-height: 1.45; }
 .honor strong { color: var(--ink); font-size: 0.98rem; }
 .honor span { color: var(--accent); font-size: 0.88rem; }
 .news-sep { text-align: center; color: var(--accent); font-size: 1.1rem; letter-spacing: 0.4em; padding: 6px 0; opacity: 0.7; }
-.name-suffix { font-size: 0.45em; font-weight: 600; color: var(--accent); margin-left: 0.3em; }
+.name-suffix { font-size: 0.45em; font-weight: 600; color: #5b8ac9; margin-left: 0.3em; }
