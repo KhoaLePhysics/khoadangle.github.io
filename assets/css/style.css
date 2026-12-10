@@ -188,7 +188,7 @@ address { font-style: normal; line-height: 1.8; }
 }
 
 /* ============ Honors strip under the hero ============ */
-.honors-strip { background: #ebe6da; border-top: 1px solid #ddd5c3; border-bottom: 1px solid #ddd5c3; }
+.honors-strip { background: #dfe9f6; border-top: 1px solid #c9d8ec; border-bottom: 1px solid #c9d8ec; }
 .honors-inner { display: flex; flex-wrap: wrap; gap: 20px 64px; padding-top: 22px; padding-bottom: 22px; }
 .honor { display: flex; flex-direction: column; max-width: 260px; line-height: 1.45; }
 .honor strong { color: var(--ink); font-size: 0.98rem; }
