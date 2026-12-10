@@ -187,16 +187,10 @@ address { font-style: normal; line-height: 1.8; }
   .side-news .marquee { flex: none; height: 380px; }
 }
 
-/* ============ Highlight badge under link buttons ============ */
-.highlight {
-  display: inline-flex; align-items: center; gap: 12px; margin-top: 20px;
-  padding: 10px 16px 10px 12px; border-radius: 10px;
-  background: #fff8e6; border: 1px solid #f1d58a; line-height: 1.35;
-}
-.highlight-icon {
-  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
-  background: #f4c542; color: #fff; font-size: 1rem;
-}
-.highlight strong { font-size: 0.92rem; }
-.highlight-sub { font-size: 0.8rem; color: var(--muted); }
+/* ============ Honors strip under the hero ============ */
+.honors-strip { background: #ebe6da; border-top: 1px solid #ddd5c3; border-bottom: 1px solid #ddd5c3; }
+.honors-inner { display: flex; flex-wrap: wrap; gap: 20px 64px; padding-top: 22px; padding-bottom: 22px; }
+.honor { display: flex; flex-direction: column; max-width: 260px; line-height: 1.45; }
+.honor strong { color: var(--ink); font-size: 0.98rem; }
+.honor span { color: var(--accent); font-size: 0.88rem; }
 .news-sep { text-align: center; color: var(--accent); font-size: 1.1rem; letter-spacing: 0.4em; padding: 6px 0; opacity: 0.7; }
