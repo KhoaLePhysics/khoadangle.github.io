@@ -8,7 +8,7 @@ A single-page static site (plain HTML and CSS, no build step).
 index.html            All page sections
 assets/css/style.css  Styles
 assets/js/main.js     Mobile menu and footer year
-images/profile.svg    Placeholder photo (replace with profile.jpg)
+images/profile.jpg    Profile photo
 files/                Put cv.pdf here
 ```
 
