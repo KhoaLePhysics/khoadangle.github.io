@@ -82,7 +82,7 @@ h3 { font-size: 1.1rem; margin: 1.5em 0 0.6em; }
 .section-dark a { color: #9cc0ef; }
 address { font-style: normal; line-height: 1.8; }
 
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .card { background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .card h3 { margin-top: 0; }
 
