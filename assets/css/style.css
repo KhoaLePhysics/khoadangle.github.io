@@ -140,27 +140,23 @@ address { font-style: normal; line-height: 1.8; }
 .year { color: var(--muted); border-bottom: 2px solid var(--accent-soft); padding-bottom: 6px; }
 .back { margin-top: 32px; }
 
-/* ============ Recent news strip (auto-scrolling) ============ */
-.news-strip { padding-bottom: 56px; }
-.strip-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
-.strip-meta { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.4em; }
 .marquee {
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-          mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 .marquee-track {
-  display: flex; gap: 20px; width: max-content; padding: 4px 0 8px;
+  display: flex; gap: 12px; width: max-content; padding: 2px 0 4px;
   animation: marquee var(--marquee-duration, 60s) linear infinite;
 }
 .marquee:hover .marquee-track,
 .marquee:focus-within .marquee-track { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(calc(-50% - 10px)); } }
+@keyframes marquee { to { transform: translateX(calc(-50% - 6px)); } }
 
 .news-card {
-  flex: 0 0 300px; display: flex; flex-direction: column; gap: 8px;
+  flex: 0 0 230px; display: flex; flex-direction: column; gap: 6px;
   background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: 20px; color: var(--ink); text-decoration: none;
+  padding: 14px 16px; color: var(--ink); text-decoration: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
 .news-card:hover { border-color: var(--accent); box-shadow: 0 6px 18px rgba(31, 78, 140, 0.12); }
@@ -170,10 +166,33 @@ address { font-style: normal; line-height: 1.8; }
   font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
   padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent);
 }
-.news-title { font-size: 1rem; line-height: 1.35; }
-.news-text { font-size: 0.9rem; color: var(--muted); line-height: 1.5; }
+.news-title { font-size: 0.92rem; line-height: 1.35; }
+.news-text { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
 
 @media (prefers-reduced-motion: reduce) {
   .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
   .marquee-track { animation: none; padding: 4px 24px 12px; }
 }
+
+/* ============ Hero side column: photo + recent news ticker ============ */
+@media (min-width: 861px) { .hero-inner { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+.hero-side { display: flex; flex-direction: column; align-items: center; gap: 24px; min-width: 0; width: 100%; }
+.hero-news {
+  width: 100%; max-width: 400px; background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 0 10px;
+}
+.hero-news-head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 16px 8px; font-size: 0.82rem; }
+.hero-news .news-card { background: var(--bg); }
+
+/* ============ Highlight badge under link buttons ============ */
+.highlight {
+  display: inline-flex; align-items: center; gap: 12px; margin-top: 20px;
+  padding: 10px 16px 10px 12px; border-radius: 10px;
+  background: #fff8e6; border: 1px solid #f1d58a; line-height: 1.35;
+}
+.highlight-icon {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: #f4c542; color: #fff; font-size: 1rem;
+}
+.highlight strong { font-size: 0.92rem; }
+.highlight-sub { font-size: 0.8rem; color: var(--muted); }
